@@ -166,9 +166,9 @@ p + p { margin-top: 16px; }
   border: 1px solid var(--gold); border-radius: var(--r-card);
   background:
     url('prayer-mosque.svg?v=2') center bottom / 100% auto no-repeat,
-    linear-gradient(180deg, rgba(246,238,219,0.6) 0, rgba(246,238,219,0.6) 60%, rgba(246,238,219,0) 100%),
-    url('prayer-pattern.svg') center top / 140px auto,
-    #f6eedb;
+    url('pattern.png') center top / 650px auto,
+    #fcf4e4;
+  background-blend-mode: normal, multiply, normal;
 }
 .mawaqit iframe { display: block; width: 100%; border: 0; filter: grayscale(1) brightness(0.72) contrast(8) invert(1); mix-blend-mode: multiply; }
 .mawaqit::after { content: ''; position: absolute; inset: 0; background: var(--navy); mix-blend-mode: lighten; pointer-events: none; }
@@ -289,7 +289,7 @@ p + p { margin-top: 16px; }
   .jumuah { padding: 26px 22px; }
   .prayer-now { text-align: left; }
   .footer-grid { grid-template-columns: 1fr; gap: 30px; }
-  .mawaqit { padding-bottom: 90px; background-size: 720px auto, auto, 140px auto, auto; }
+  .mawaqit { padding-bottom: 90px; background-size: 720px auto, 500px auto; }
   .mawaqit .mawaqit-wide { display: none; }
   .mawaqit .mawaqit-phone { display: block; }
   .logo-img { width: 50px; height: 50px; }
