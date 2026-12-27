@@ -231,9 +231,9 @@ p + p { margin-top: 16px; }
 .lb-next { right: 16px; top: calc(50% - 26px); }
 
 /* ===== BANDEAU NEWSLETTER ===== */
-.newsletter-section { padding: 60px 24px; background: var(--green); color: rgba(255,255,255,0.92); }
-.newsletter-section .container { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 48px; }
-.newsletter-section h2 { margin-bottom: 6px; font-size: 2.5rem; color: var(--white); }
+.newsletter-section { padding: 16px 24px; background: var(--green); color: var(--white); }
+.newsletter-section .container { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 28px; }
+.newsletter-section .btn { padding: 9px 22px; }
 
 /* ===== PIED DE PAGE ===== */
 .footer { padding: 64px 24px 28px; background: var(--navy); color: rgba(255,255,255,0.8); font-size: var(--fs-s); }
@@ -265,6 +265,7 @@ p + p { margin-top: 16px; }
 }
 @media (max-width: 600px) {
   section { padding: 64px 20px; }
+  .newsletter-section { padding: 16px 20px; }
   .hero { padding: 150px 20px 56px; }
   .page-header { padding: 136px 20px 56px; }
   .panel, .box { padding: 30px 22px; }
