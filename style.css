@@ -193,6 +193,14 @@ p + p { margin-top: 16px; }
 .checks li { display: flex; gap: 14px; padding: 12px 0; border-top: 1px solid var(--line); }
 .checks i { color: var(--green); margin-top: 6px; }
 
+.checks-no i { color: #a3352b; }
+.topics { align-items: start; margin-top: 40px; }
+.facts { margin-top: 20px; text-align: left; }
+.facts div { padding: 14px 0; border-top: 1px solid var(--line-dark); }
+.facts dt { font-size: var(--fs-s); color: var(--gold); }
+.facts dd { font-size: var(--fs-l); color: var(--white); }
+.jumuah p a { color: var(--gold-light); }
+
 /* ===== CITATION ===== */
 .quote { font-family: var(--serif); font-size: var(--fs-h3); font-style: italic; line-height: 1.5; color: var(--white); }
 
