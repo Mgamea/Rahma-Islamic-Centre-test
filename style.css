@@ -162,7 +162,7 @@ p + p { margin-top: 16px; }
    Le filtre ne garde que ses textes, en foncé sur blanc ; le mode « multiply »
    les affiche sur notre photo voilée de crème, et ::after les passe du noir au bleu du site. */
 .mawaqit {
-  position: relative; isolation: isolate; overflow: hidden; padding-bottom: 7%;
+  position: relative; isolation: isolate; overflow: hidden;
   border: 1px solid var(--gold); border-radius: var(--r-card);
   background:
     linear-gradient(rgba(252, 246, 234, 0.62) 70%, rgba(252, 246, 234, 0.2)),
@@ -179,6 +179,7 @@ p + p { margin-top: 16px; }
 .mawaqit::after { content: ''; position: absolute; inset: 0; background: var(--navy); mix-blend-mode: lighten; pointer-events: none; }
 .mawaqit-wide, .mawaqit-ampm { aspect-ratio: 1200 / 550; }
 .mawaqit .mawaqit-phone { display: none; height: 640px; }
+section:has(.mawaqit) { padding-bottom: 48px; }
 .mawaqit-key { margin-top: 14px; text-align: center; }
 .mawaqit-key strong { color: var(--gold-light); }
 .info-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; margin-top: 24px; padding: 20px 26px; border: 1px solid var(--line-dark); border-radius: var(--r-card); }
@@ -296,7 +297,7 @@ p + p { margin-top: 16px; }
   .jumuah { padding: 26px 22px; }
   .prayer-now { text-align: left; }
   .footer-grid { grid-template-columns: 1fr; gap: 30px; }
-  .mawaqit { padding-bottom: 30px; }
+  .mawaqit { padding-bottom: 14px; }
   .mawaqit .mawaqit-wide, .mawaqit .mawaqit-ampm { display: none; }
   .mawaqit .mawaqit-phone { display: block; }
   .logo-img { width: 50px; height: 50px; }
