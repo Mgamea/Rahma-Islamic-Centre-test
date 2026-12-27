@@ -3,253 +3,192 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="color-scheme" content="light only">
     <title>Events — Rahma Islamic Centre</title>
+    <meta name="description" content="Eid prayer, Ramadan programs, seminars and community celebrations at Rahma Islamic Centre, Winnipeg.">
+    <link rel="icon" type="image/png" href="logo.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="icon" type="image/png" href="logo.png">
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Cinzel:wght@600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css">
-
-    <!-- DROPDOWN NAV CSS -->
-    <style>
-    /* ── nav-links: chaque li devient relatif pour ancrer le dropdown ── */
-    .nav-links li { position: relative; }
-
-    /* ── Le dropdown ── */
-    .nav-drop {
-        display: block;
-        visibility: hidden;
-        opacity: 0;
-        pointer-events: none;
-        position: absolute;
-        top: calc(100% + 14px);
-        left: 50%;
-        transform: translateX(-50%) translateY(-6px);
-        min-width: 210px;
-        background: rgba(11,31,58,0.97);
-        backdrop-filter: blur(20px);
-        border: 1px solid rgba(201,168,76,0.25);
-        border-top: 2px solid var(--gold);
-        z-index: 2000;
-        transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s;
-        padding: 8px 0;
-    }
-
-    /* Petit pont invisible pour éviter le gap hover */
-    .nav-links li::before {
-        content: '';
-        position: absolute;
-        top: 100%;
-        left: 0;
-        width: 100%;
-        height: 14px;
-    }
-
-
-    /* Afficher au hover */
-    .nav-links li:hover > .nav-drop {
-        visibility: visible;
-        opacity: 1;
-        pointer-events: auto;
-        transform: translateX(-50%) translateY(0);
-    }
-
-    /* Items dans le dropdown */
-    .nav-drop a {
-        display: flex !important;
-        align-items: center;
-        gap: 10px;
-        padding: 10px 20px;
-        font-family: 'DM Sans', sans-serif !important;
-        font-size: 0.76rem !important;
-        font-weight: 400 !important;
-        color: rgba(255,255,255,0.72) !important;
-        text-transform: uppercase !important;
-        letter-spacing: 0.06em !important;
-        white-space: nowrap;
-        text-decoration: none;
-        transition: all 0.2s !important;
-        border-bottom: 1px solid rgba(201,168,76,0.07);
-    }
-    .nav-drop a:last-child { border-bottom: none; }
-    .nav-drop a::after { display: none !important; }  /* Supprimer la ligne soulignée du nav global */
-    .nav-drop a i {
-        width: 16px;
-        color: var(--gold);
-        font-size: 0.72rem;
-        opacity: 0.85;
-        flex-shrink: 0;
-    }
-    .nav-drop a:hover {
-        background: rgba(201,168,76,0.09) !important;
-        color: var(--gold-light) !important;
-        padding-left: 26px !important;
-    }
-    .nav-drop a:hover i { opacity: 1; }
-    
-        /* ── MOBILE MENU FALLBACK ── */
-        @media (max-width: 960px) {
-            .nav-links { display: none !important; }
-            .nav-donate { display: none !important; }
-            .hamburger { display: flex !important; flex-direction: column; gap: 6px; cursor: pointer; padding: 4px; }
-            .hamburger span { width: 26px; height: 1.5px; background: #C9A84C; display: block; transition: all 0.3s; }
-        }
-        .mobile-menu { display: none; position: fixed; inset: 0; z-index: 999; background: #1A2744; flex-direction: column; align-items: center; justify-content: center; gap: 2rem; }
-        .mobile-menu.active { display: flex !important; }
-        .mobile-menu a { font-family: 'Cinzel', serif; font-size: 1.3rem; color: #fff; text-decoration: none; letter-spacing: 0.1em; }
-</style>
-    <!-- /DROPDOWN NAV CSS -->
+    <link rel="stylesheet" href="style.css?v=20261227">
 </head>
 <body>
-    <div class="mobile-menu" id="mobileMenu">
-        <a href="index.html"  onclick="closeMobile()">Home</a>
-        <a href="prayer-times.html"  onclick="closeMobile()">Prayer Times</a>
-        <a href="programs.html"  onclick="closeMobile()">Programs &amp; Services</a>
-        <a href="education.html"  onclick="closeMobile()">Education</a>
-        <a href="events.html" class="active" onclick="closeMobile()">Events</a>
-        <a href="gallery.html"  onclick="closeMobile()">Gallery</a>
-        <a href="contact.html"  onclick="closeMobile()">Contact</a>
-        <a href="donate.html" class="mobile-donate" onclick="closeMobile()">Donate</a>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<nav class="navbar" id="navbar" aria-label="Main">
+    <div class="navbar-inner">
+        <a href="index.html" class="logo-wrap">
+            <img src="logo.png" alt="" class="logo-img" width="58" height="58">
+            <span class="logo-text">Rahma Islamic Centre<span>Winnipeg</span></span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a>
+                <div class="nav-drop">
+                    <a href="about.html#intro">Who We Are</a>
+                    <a href="about.html#mission">Our Mission</a>
+                    <a href="about.html#values">Core Values</a>
+                    <a href="gallery.html">Gallery</a>
+                </div>
+            </li>
+            <li><a href="prayer-times.html">Prayer Times</a>
+                <div class="nav-drop">
+                    <a href="prayer-times.html#prayer">Today's Prayer Times</a>
+                    <a href="prayer-times.html#jumuah">Jumu'ah Info</a>
+                    <a href="prayer-times.html#schedule">Monthly Schedule</a>
+                </div>
+            </li>
+            <li><a href="programs.html">Programs &amp; Services</a>
+                <div class="nav-drop">
+                    <a href="programs.html#counseling">Spiritual Counseling</a>
+                    <a href="programs.html#foodbank">Food Bank</a>
+                    <a href="programs.html#dialogue">Da'in &amp; Dialogue</a>
+                    <a href="programs.html#nikah">Marriage (Nikah)</a>
+                    <a href="programs.html#funeral">Funeral Support</a>
+                    <a href="programs.html#workshops">Religious Workshops</a>
+                    <a href="programs.html#hajj">Hajj &amp; 'Umrah Guidance</a>
+                </div>
+            </li>
+            <li><a href="education.html">Education</a>
+                <div class="nav-drop">
+                    <a href="education.html#adult-quran">Adult Quran Class</a>
+                    <a href="education.html#sisters-quran">Sisters' Quran Class</a>
+                    <a href="education.html#arabic">Adult Arabic Class</a>
+                    <a href="education.html#kids-quran">Kids Weekend Quran Class</a>
+                    <a href="education.html#afterschool">After School Study Club</a>
+                    <a href="education.html#fajr-halaqa">Fajr Halaqa</a>
+                    <a href="education.html#tajweed">Adult Tajweed Literacy</a>
+                    <a href="education.html#beginner-quran">Beginner Quran Class</a>
+                    <a href="education.html#hifdh">Boys Hifdh Program</a>
+                    <a href="education.html#hifdh-class">Hifdh Class</a>
+                </div>
+            </li>
+            <li><a href="events.html" class="active" aria-current="page">Events</a>
+                <div class="nav-drop">
+                    <a href="events.html#eid">Eid Celebrations</a>
+                    <a href="events.html#ramadan">Ramadan Programs</a>
+                    <a href="newsletter.html">Newsletter</a>
+                </div>
+            </li>
+            <li><a href="contact.html">Contact</a>
+                <div class="nav-drop">
+                    <a href="contact.html#form">Send a Message</a>
+                    <a href="contact.html#location">Find Us</a>
+                </div>
+            </li>
+        </ul>
+        <a href="donate.html" class="btn nav-donate">Donate</a>
+        <button type="button" class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><i class="fas fa-bars" aria-hidden="true"></i></button>
     </div>
-    <div id="loader"><div class="loader-text">RAHMA</div><div class="loader-bar"><div class="loader-fill"></div></div></div>
-    <nav class="navbar" id="navbar">
-        <div class="navbar-inner">
-            <a href="index.html" class="logo-wrap"><img src="logo.png" alt="Logo" class="logo-img"><div class="logo-text">Rahma Islamic Centre<span>Winnipeg</span></div></a>
-            <ul class="nav-links">
-                <li><a href="index.html" >Home</a><div class="nav-drop"><a href="index.html#about"><i class="fas fa-users"></i>Who We Are</a><a href="index.html#mission"><i class="fas fa-bullseye"></i>Our Mission</a><a href="index.html#values"><i class="fas fa-heart"></i>Core Values</a></div></li>
-                <li><a href="prayer-times.html" >Prayer Times</a><div class="nav-drop"><a href="prayer-times.html#prayer"><i class="fas fa-clock"></i>Today's Prayer Times</a><a href="prayer-times.html#schedule"><i class="fas fa-calendar-alt"></i>Monthly Schedule</a><a href="prayer-times.html#jumuah"><i class="fas fa-mosque"></i>Jumu'ah Info</a></div></li>
-                <li><a href="programs.html" >Programs &amp; Services</a><div class="nav-drop"><a href="programs.html"><i class="fas fa-th-large"></i>All Programs</a><a href="activities.html"><i class="fas fa-running"></i>Activities &amp; Classes</a><a href="programs.html#foodbank"><i class="fas fa-hand-holding-heart"></i>Food Bank</a><a href="programs.html#counseling"><i class="fas fa-comments"></i>Spiritual Counseling</a></div></li>
-                <li><a href="education.html" >Education</a><div class="nav-drop"><a href="education.html"><i class="fas fa-book-open"></i>All Classes</a><a href="education.html#adult-quran"><i class="fas fa-quran"></i>Adult Quran Class</a><a href="education.html#kids-quran"><i class="fas fa-child"></i>Kids Quran Class</a><a href="education.html#hifdh"><i class="fas fa-star"></i>Hifdh Program</a><a href="education.html#arabic"><i class="fas fa-language"></i>Arabic Class</a></div></li>
-                <li><a href="events.html" class="active">Events</a><div class="nav-drop"><a href="events.html"><i class="fas fa-calendar-star"></i>Upcoming Events</a><a href="events.html#ramadan"><i class="fas fa-moon"></i>Ramadan Programs</a><a href="events.html#eid"><i class="fas fa-gift"></i>Eid Celebrations</a><a href="newsletter.html"><i class="fas fa-envelope"></i>Newsletter</a></div></li>
-                <li><a href="gallery.html" >Gallery</a></li>
-                <li><a href="contact.html" >Contact</a><div class="nav-drop"><a href="contact.html#form"><i class="fas fa-paper-plane"></i>Send a Message</a><a href="contact.html#location"><i class="fas fa-map-marker-alt"></i>Location &amp; Hours</a></div></li>
-            </ul>
-            <a href="donate.html" class="nav-donate">Donate</a>
-            <div class="hamburger" id="hamburger" onclick="toggleMobile()"><span></span><span></span><span></span></div>
-        </div>
-    </nav>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="prayer-times.html">Prayer Times</a>
+    <a href="programs.html">Programs &amp; Services</a>
+    <a href="education.html">Education</a>
+    <a href="events.html" class="active" aria-current="page">Events</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="newsletter.html">Newsletter</a>
+    <a href="contact.html">Contact</a>
+    <a href="donate.html" class="btn">Donate</a>
+</div>
 
-    <div class="page-header">
-        <div class="page-header-pattern"></div><div class="page-header-overlay"></div>
-        <div class="page-header-content"><h1><em>Events</em> & Celebrations</h1></div>
+<main id="main">
+<header class="page-header on-navy">
+    <h1><em>Events</em> &amp; Celebrations</h1>
+    <p>We bring our community together throughout the year.</p>
+</header>
+
+<section class="on-white" id="eid">
+    <div class="container split">
+        <div>
+            <h2>Eid <em>Prayer</em></h2>
+            <p class="lead">The date, place, and registration details for the next Eid prayer will be announced here, in sha Allah. Subscribe to the newsletter to be told first.</p>
+            <div class="btn-row"><a href="https://8348234d.sibforms.com/serve/MUIFAIxqkHzqZqYDe5qM4YmkDTZ1Kc3i0izcBFLhef_AoNJfU4tJV-DDJBRXEsY-6t5pNR5emJyeN0ahP7gWgNVtixZlq0yMB6bRE8SNGnP-QXhborVWBrvyAXewqpX3kkO5rm02bkne_kBgJ93N0eXv3s_q3I7GzPhocUU45LjtZOdCAw0LD5R6RNgdNFk28PshEcDffaTY-4SA" target="_blank" rel="noopener" class="btn">Get Event Updates</a></div>
+        </div>
+        <img class="photo" src="mosque2.jpg" alt="Community members gathered in the prayer hall" width="1600" height="901">
     </div>
+</section>
 
-        <!-- ══ EID AL-FITR — EN AVANT ══ -->
-    <section id="eid" style="background:linear-gradient(160deg,#0a1220 0%,#0B1F3A 55%,#102040 100%);padding:100px 24px;position:relative;overflow:hidden;scroll-margin-top:80px;">
-        <!-- Lunes décoratives × 6 -->
-        <div style="position:absolute;top:15px;right:6%;font-size:clamp(90px,15vw,160px);color:rgba(201,168,76,0.38);pointer-events:none;transform:rotate(-20deg);font-family:'Segoe UI Emoji',serif;line-height:1;">☽</div>
-        <div style="position:absolute;bottom:10%;left:3%;font-size:clamp(55px,10vw,110px);color:rgba(201,168,76,0.28);pointer-events:none;transform:rotate(35deg) scaleX(-1);font-family:'Segoe UI Emoji',serif;">☽</div>
-        <div style="position:absolute;top:50%;right:20%;font-size:clamp(38px,6vw,76px);color:rgba(201,168,76,0.20);pointer-events:none;transform:rotate(50deg);font-family:'Segoe UI Emoji',serif;">☽</div>
-        <div style="position:absolute;top:14%;left:15%;font-size:clamp(28px,4.5vw,56px);color:rgba(201,168,76,0.18);pointer-events:none;transform:rotate(15deg);font-family:'Segoe UI Emoji',serif;">☽</div>
-        <div style="position:absolute;bottom:28%;left:28%;font-size:clamp(22px,3.5vw,44px);color:rgba(201,168,76,0.15);pointer-events:none;transform:rotate(-55deg) scaleX(-1);font-family:'Segoe UI Emoji',serif;">☽</div>
-        <div style="position:absolute;top:35%;right:8%;font-size:clamp(18px,2.8vw,36px);color:rgba(201,168,76,0.14);pointer-events:none;transform:rotate(70deg);font-family:'Segoe UI Emoji',serif;">☽</div>
-        <div style="position:absolute;inset:0;background:url('pattern.png');background-size:400px;background-repeat:repeat;opacity:0.03;pointer-events:none;"></div>
-        <div class="container" style="max-width:760px;margin:0 auto;text-align:center;position:relative;z-index:2;">
-            <i class="fas fa-star-and-crescent" style="font-size:3.2rem;color:var(--gold);margin-bottom:20px;display:block;opacity:0.9;"></i>
-            <span style="font-family:'Cinzel',serif;font-size:0.7rem;letter-spacing:0.35em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:16px;">UPCOMING EVENT</span>
-            <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,6vw,3.4rem);font-weight:300;color:#fff;margin-bottom:10px;line-height:1.15;">Eid Al-Fitr <em style="color:var(--gold)">Prayer</em></h2>
-            <p style="font-family:'Amiri',serif;font-size:1.5rem;color:rgba(201,168,76,0.75);margin-bottom:24px;letter-spacing:0.05em;">صلاة عيد الفطر</p>
-            <p style="color:rgba(255,255,255,0.6);font-size:1rem;line-height:1.85;margin-bottom:44px;max-width:520px;margin-left:auto;margin-right:auto;">Join us to celebrate the end of Ramadan with the entire Rahma community. Registration is free and open to all — secure your family's spot today.</p>
-            <div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:center;">
-                <a href="eid-registration.html" style="display:inline-flex;align-items:center;gap:12px;padding:17px 48px;background:linear-gradient(135deg,#C9A84C,#E8C96A);color:#0B1F3A;text-decoration:none;font-family:'Cinzel',serif;font-size:0.82rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;transition:opacity 0.3s;">
-                    <i class="fas fa-user-plus"></i>&nbsp;Register for Eid Prayer
-                </a>
-            </div>
-            <p style="color:rgba(255,255,255,0.3);font-size:0.78rem;margin-top:20px;letter-spacing:0.08em;">FREE · OPEN TO ALL · FAMILY WELCOME</p>
+<section id="ramadan">
+    <div class="container">
+        <h2>Ramadan <em>Programs</em></h2>
+        <p class="lead">Join us throughout the blessed month for prayer, Quran, and shared meals.</p>
+        <div class="cards">
+            <div class="card"><span class="icon"><i class="fas fa-moon" aria-hidden="true"></i></span><h3>Taraweeh Prayers</h3><p>Taraweeh prayers throughout the month of Ramadan.</p></div>
+            <div class="card"><span class="icon"><i class="fas fa-utensils" aria-hidden="true"></i></span><h3>Community Iftars</h3><p>Breaking the fast together as one community.</p></div>
+            <div class="card"><span class="icon"><i class="fas fa-book-quran" aria-hidden="true"></i></span><h3>Quran &amp; Lectures</h3><p>Quran recitation sessions and special lectures every week.</p></div>
         </div>
-    </section>
+    </div>
+</section>
 
-    <!-- ══ RAMADAN PROGRAMS ══ -->
-    <section id="ramadan" style="background:var(--cream);padding:80px 24px;background-image:url('pattern.png');background-size:400px;background-repeat:repeat;background-attachment:fixed;scroll-margin-top:80px;">
-        <div class="container" style="max-width:900px;margin:0 auto;">
-            <div style="display:grid;grid-template-columns:1fr 2fr;gap:48px;align-items:center;">
-                <div style="text-align:center;">
-                    <i class="fas fa-moon" style="font-size:4rem;color:var(--gold);display:block;margin-bottom:16px;"></i>
-                    <span style="font-family:'Cinzel',serif;font-size:0.68rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);">RAMADAN 1446</span>
-                </div>
-                <div>
-                    <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,4vw,2.6rem);font-weight:300;color:var(--navy);margin-bottom:14px;">Ramadan <em>Programs</em></h2>
-                    <p style="color:var(--muted);font-size:1rem;line-height:1.85;margin-bottom:24px;">Join us throughout the blessed month for Taraweeh prayers, community Iftars, Quran recitation sessions, and special lectures every week.</p>
-                    <div style="display:flex;flex-wrap:wrap;gap:10px;">
-                        <span style="background:var(--navy);color:var(--gold);padding:7px 18px;font-family:'Cinzel',serif;font-size:0.7rem;letter-spacing:0.1em;">TARAWEEH PRAYERS</span>
-                        <span style="background:var(--navy);color:var(--gold);padding:7px 18px;font-family:'Cinzel',serif;font-size:0.7rem;letter-spacing:0.1em;">COMMUNITY IFTAR</span>
-                        <span style="background:var(--navy);color:var(--gold);padding:7px 18px;font-family:'Cinzel',serif;font-size:0.7rem;letter-spacing:0.1em;">QURAN SESSIONS</span>
-                    </div>
-                </div>
-            </div>
+<section class="on-white">
+    <div class="container">
+        <h2>Throughout <em>the Year</em></h2>
+        <div class="cards">
+            <div class="card"><span class="icon"><i class="fas fa-chalkboard-teacher" aria-hidden="true"></i></span><h3>Educational Seminars</h3><p>Guest speakers, workshops on Islamic topics, and community lectures.</p><a class="link" href="programs.html#workshops">About our workshops</a></div>
+            <div class="card"><span class="icon"><i class="fas fa-star-and-crescent" aria-hidden="true"></i></span><h3>Eid &amp; Celebrations</h3><p>Community gatherings for Eid Al-Fitr, Eid Al-Adha, and other blessed occasions.</p><a class="link" href="gallery.html">See the gallery</a></div>
+            <div class="card"><span class="icon"><i class="fas fa-envelope-open-text" aria-hidden="true"></i></span><h3>Newsletter</h3><p>Upcoming events and announcements from Rahma Islamic Centre, by email.</p><a class="link" href="newsletter.html">About the newsletter</a></div>
         </div>
-    </section>
+    </div>
+</section>
+</main>
 
-    <!-- ══ AUTRES EVENTS ══ -->
-    <section style="background-image:url('pattern.png');background-size:400px;background-repeat:repeat;background-attachment:fixed;background-color:var(--cream);padding:80px 24px;">
-        <div class="container" style="max-width:960px;margin:0 auto;">
-            <div style="text-align:center;margin-bottom:52px;">
-                <span style="font-family:'Cinzel',serif;font-size:0.68rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:12px;">THROUGHOUT THE YEAR</span>
-                <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,4vw,2.6rem);font-weight:300;color:var(--navy);">Community <em>Events &amp; Celebrations</em></h2>
-            </div>
-            <!-- Nuages bleus navy -->
-            <div style="display:flex;flex-wrap:wrap;gap:32px;justify-content:center;align-items:flex-start;">
-
-                <!-- Nuage 1 — Educational Seminars -->
-                <div style="background:#0B1F3A;color:#fff;padding:40px 36px 44px;border-radius:60% 40% 55% 45% / 45% 55% 40% 60%;min-width:240px;max-width:290px;text-align:center;box-shadow:0 8px 32px rgba(11,31,58,0.25);flex:1 1 240px;position:relative;">
-                    <i class="fas fa-book-open" style="font-size:2rem;color:var(--gold);margin-bottom:16px;display:block;"></i>
-                    <h4 style="font-family:'Cinzel',serif;font-size:0.88rem;color:var(--gold);margin-bottom:10px;letter-spacing:0.08em;">Educational Seminars</h4>
-                    <p style="font-size:0.88rem;color:rgba(255,255,255,0.7);line-height:1.75;">Guest speakers, workshops on Islamic topics, and community lectures throughout the year.</p>
-                </div>
-
-                <!-- Nuage 2 — Eid & Holidays (plus grand, central) -->
-                <div style="background:#0B1F3A;color:#fff;padding:48px 40px 52px;border-radius:55% 45% 60% 40% / 40% 60% 45% 55%;min-width:260px;max-width:320px;text-align:center;box-shadow:0 10px 40px rgba(11,31,58,0.3);flex:1 1 260px;position:relative;transform:translateY(-16px);">
-                    <i class="fas fa-star-and-crescent" style="font-size:2.2rem;color:var(--gold);margin-bottom:16px;display:block;"></i>
-                    <h4 style="font-family:'Cinzel',serif;font-size:0.88rem;color:var(--gold);margin-bottom:10px;letter-spacing:0.08em;">Eid &amp; Celebrations</h4>
-                    <p style="font-size:0.88rem;color:rgba(255,255,255,0.7);line-height:1.75;">Community gatherings for Eid Al-Fitr, Eid Al-Adha, and other blessed occasions of the year.</p>
-                    <a href="eid-registration.html" style="display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:9px 22px;background:linear-gradient(135deg,#C9A84C,#E8C96A);color:#0B1F3A;text-decoration:none;font-family:'Cinzel',serif;font-size:0.65rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;">
-                        Register →
-                    </a>
-                </div>
-
-                <!-- Nuage 3 — Newsletter -->
-                <div style="background:#0B1F3A;color:#fff;padding:40px 36px 44px;border-radius:45% 55% 40% 60% / 60% 40% 55% 45%;min-width:240px;max-width:290px;text-align:center;box-shadow:0 8px 32px rgba(11,31,58,0.25);flex:1 1 240px;position:relative;">
-                    <i class="fas fa-envelope-open-text" style="font-size:2rem;color:var(--gold);margin-bottom:16px;display:block;"></i>
-                    <h4 style="font-family:'Cinzel',serif;font-size:0.88rem;color:var(--gold);margin-bottom:10px;letter-spacing:0.08em;">Newsletter</h4>
-                    <p style="font-size:0.88rem;color:rgba(255,255,255,0.7);line-height:1.75;">Stay informed about upcoming events and announcements from Rahma Islamic Centre.</p>
-                    <a href="newsletter.html" style="display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:9px 22px;background:linear-gradient(135deg,#C9A84C,#E8C96A);color:#0B1F3A;text-decoration:none;font-family:'Cinzel',serif;font-size:0.65rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;">
-                        Subscribe →
-                    </a>
-                </div>
-
-            </div>
+<section class="newsletter-section">
+    <div class="container">
+        <div>
+            <h2>Stay Connected</h2>
+            <p>Get updates on events &amp; announcements by email.</p>
         </div>
-    </section>
+        <a class="btn" href="https://8348234d.sibforms.com/serve/MUIFAIxqkHzqZqYDe5qM4YmkDTZ1Kc3i0izcBFLhef_AoNJfU4tJV-DDJBRXEsY-6t5pNR5emJyeN0ahP7gWgNVtixZlq0yMB6bRE8SNGnP-QXhborVWBrvyAXewqpX3kkO5rm02bkne_kBgJ93N0eXv3s_q3I7GzPhocUU45LjtZOdCAw0LD5R6RNgdNFk28PshEcDffaTY-4SA" target="_blank" rel="noopener">Subscribe</a>
+    </div>
+</section>
 
-<section class="newsletter-section"><div class="container"><div class="newsletter-inner">
-        <div class="newsletter-text"><h3>Stay Connected</h3><p>Get updates on events &amp; announcements</p></div>
-        <form class="newsletter-form" onsubmit="subscribeNewsletter(event)"><input type="email" class="newsletter-input" placeholder="Your email address" required><button type="submit" class="newsletter-btn">Subscribe</button></form>
-    </div></div></section>
-    <footer class="footer"><div class="container">
+<footer class="footer">
+    <div class="container">
         <div class="footer-grid">
-            <div class="footer-brand"><span class="logo-text-footer">Rahma Islamic Centre</span><p>A vibrant Islamic center serving Muslims in Winnipeg since 2016.</p><div class="footer-social"><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-youtube"></i></a><a href="#"><i class="fab fa-instagram"></i></a></div></div>
-            <div class="footer-col"><h4>Navigation</h4><ul>
-                <li><a href="index.html">Home</a></li><li><a href="prayer-times.html">Prayer Times</a></li>
-                <li><a href="programs.html">Programs &amp; Services</a></li><li><a href="education.html">Education</a></li>
-                <li><a href="events.html">Events</a></li><li><a href="contact.html">Contact</a></li>
-            </ul></div>
-            <div class="footer-col"><h4>Programs</h4><ul>
-                <li><a href="education.html">Quran Classes</a></li><li><a href="education.html">Arabic Classes</a></li>
-                <li><a href="education.html">Hifdh Program</a></li><li><a href="programs.html">All Programs</a></li>
-            </ul></div>
-            <div class="footer-col"><h4>Contact</h4>
-                <div class="contact-li"><i class="fas fa-map-marker-alt"></i><span>574 Watt St, Winnipeg, MB R2K 4K1</span></div>
-                <div class="contact-li"><i class="fas fa-phone"></i><span>+1 (431) 792-3791</span></div>
-                <div class="contact-li"><i class="fas fa-envelope"></i><span><a href="mailto:contact@rahmaonline.org">contact@rahmaonline.org</a></span></div>
+            <div>
+                <h2 class="footer-name">Rahma Islamic Centre</h2>
+                <p>A vibrant Islamic centre serving Muslims in Winnipeg since 2016.</p>
+            </div>
+            <div>
+                <h2>Navigation</h2>
+                <ul>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="prayer-times.html">Prayer Times</a></li>
+                    <li><a href="events.html">Events</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="newsletter.html">Newsletter</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h2>Programs</h2>
+                <ul>
+                    <li><a href="programs.html">All Programs</a></li>
+                    <li><a href="education.html#adult-quran">Quran Classes</a></li>
+                    <li><a href="education.html#arabic">Arabic Classes</a></li>
+                    <li><a href="education.html#hifdh">Hifdh Program</a></li>
+                    <li><a href="donate.html">Donate</a></li>
+                </ul>
+            </div>
+            <div>
+                <h2>Contact</h2>
+                <ul>
+                    <li>574 Watt St, Winnipeg, MB R2K 4K1</li>
+                    <li><a href="tel:+14317923791">+1 (431) 792-3791</a></li>
+                    <li><a href="mailto:contact@rahmaonline.org">contact@rahmaonline.org</a></li>
+                </ul>
             </div>
         </div>
-        <div class="                        <div class="footer-bottom">
+        <div class="footer-bottom">
             <span>Copyright &copy; 2026 Rahma Islamic Centre. All rights reserved.</span>
             <span>Powered by Devodez Solutions</span>
         </div>
-    </div></footer>
-    <script src="shared.js"></script>
+    </div>
+</footer>
+
+<script src="shared.js?v=20261227"></script>
 </body>
 </html>

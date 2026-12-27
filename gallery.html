@@ -4,209 +4,201 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gallery — Rahma Islamic Centre</title>
+    <meta name="description" content="Photos of community life at Rahma Islamic Centre, Winnipeg.">
     <link rel="icon" type="image/png" href="logo.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Cinzel:wght@600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css">
-    <style>
-        ._unused_ { background: var(--cream); padding: 100px 24px; }
-        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; }
-        .contact-form-box { background: var(--white); padding: 50px 44px; border: 1px solid rgba(201,168,76,0.15); }
-        .contact-form-box h2 { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 300; color: var(--navy); margin-bottom: 8px; }
-        .contact-form-box .sub { font-size: 0.88rem; color: var(--muted); margin-bottom: 36px; letter-spacing: 0.03em; }
-        .submit-btn { width: 100%; background: var(--navy); color: var(--white); border: none; padding: 16px; font-family: 'Cinzel', serif; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer; transition: all 0.3s; }
-        .submit-btn:hover { background: var(--navy-mid); }
-        .submit-btn.success { background: #2d6a4f; }
-        .contact-info-panel { padding-top: 10px; }
-        .contact-info-panel h2 { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 300; color: var(--navy); margin-bottom: 8px; }
-        .contact-info-panel .sub { font-size: 0.88rem; color: var(--muted); margin-bottom: 40px; }
-        .map-section { background: var(--navy); padding: 0; }
-        .map-wrapper { width: 100%; height: 450px; }
-        .map-wrapper iframe { width: 100%; height: 100%; border: 0; display: block; filter: grayscale(30%) invert(5%); }
-        @media (max-width: 900px) { .contact-grid { grid-template-columns: 1fr; gap: 50px; } .contact-form-box { padding: 36px 28px; } }
-    </style>
-
-    <!-- DROPDOWN NAV CSS -->
-    <style>
-    /* ── nav-links: chaque li devient relatif pour ancrer le dropdown ── */
-    .nav-links li { position: relative; }
-
-    /* ── Le dropdown ── */
-    .nav-drop {
-        display: block;
-        visibility: hidden;
-        opacity: 0;
-        pointer-events: none;
-        position: absolute;
-        top: calc(100% + 14px);
-        left: 50%;
-        transform: translateX(-50%) translateY(-6px);
-        min-width: 210px;
-        background: rgba(11,31,58,0.97);
-        backdrop-filter: blur(20px);
-        border: 1px solid rgba(201,168,76,0.25);
-        border-top: 2px solid var(--gold);
-        z-index: 2000;
-        transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s;
-        padding: 8px 0;
-    }
-
-    /* Petit pont invisible pour éviter le gap hover */
-    .nav-links li::before {
-        content: '';
-        position: absolute;
-        top: 100%;
-        left: 0;
-        width: 100%;
-        height: 14px;
-    }
-
-
-    /* Afficher au hover */
-    .nav-links li:hover > .nav-drop {
-        visibility: visible;
-        opacity: 1;
-        pointer-events: auto;
-        transform: translateX(-50%) translateY(0);
-    }
-
-    /* Items dans le dropdown */
-    .nav-drop a {
-        display: flex !important;
-        align-items: center;
-        gap: 10px;
-        padding: 10px 20px;
-        font-family: 'DM Sans', sans-serif !important;
-        font-size: 0.76rem !important;
-        font-weight: 400 !important;
-        color: rgba(255,255,255,0.72) !important;
-        text-transform: uppercase !important;
-        letter-spacing: 0.06em !important;
-        white-space: nowrap;
-        text-decoration: none;
-        transition: all 0.2s !important;
-        border-bottom: 1px solid rgba(201,168,76,0.07);
-    }
-    .nav-drop a:last-child { border-bottom: none; }
-    .nav-drop a::after { display: none !important; }  /* Supprimer la ligne soulignée du nav global */
-    .nav-drop a i {
-        width: 16px;
-        color: var(--gold);
-        font-size: 0.72rem;
-        opacity: 0.85;
-        flex-shrink: 0;
-    }
-    .nav-drop a:hover {
-        background: rgba(201,168,76,0.09) !important;
-        color: var(--gold-light) !important;
-        padding-left: 26px !important;
-    }
-    .nav-drop a:hover i { opacity: 1; }
-    </style>
-    <!-- /DROPDOWN NAV CSS -->
-
-    <style>
-        .gallery-page { background: var(--cream); padding: 80px 24px; background-image: url('pattern.png'); background-size: 400px; background-repeat: repeat; }
-        .gallery-grid-page { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
-        .gallery-item-page { position: relative; overflow: hidden; height: 240px; background: var(--navy-mid); cursor: pointer; }
-        .gallery-item-page img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; display: block; }
-        .gallery-item-page:hover img { transform: scale(1.07); }
-        .gallery-item-page .overlay { position: absolute; inset: 0; background: rgba(11,31,58,0.45); opacity: 0; transition: opacity 0.3s; display: flex; align-items: center; justify-content: center; }
-        .gallery-item-page:hover .overlay { opacity: 1; }
-        .gallery-item-page .overlay i { color: var(--gold); font-size: 2rem; }
-        #lightbox { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.93); z-index:9999; align-items:center; justify-content:center; }
-        @media (max-width: 600px) { .gallery-grid-page { grid-template-columns: repeat(2,1fr); } .gallery-item-page { height: 160px; } }
-    </style>
+    <link rel="stylesheet" href="style.css?v=20261227">
 </head>
 <body>
-<div id="loader"><div class="loader-text">RAHMA</div><div class="loader-bar"><div class="loader-fill"></div></div></div>
-        <div class="mobile-menu" id="mobileMenu">
-        <a href="index.html"  onclick="closeMobile()">Home</a>
-        <a href="prayer-times.html"  onclick="closeMobile()">Prayer Times</a>
-        <a href="programs.html"  onclick="closeMobile()">Programs &amp; Services</a>
-        <a href="education.html"  onclick="closeMobile()">Education</a>
-        <a href="events.html"  onclick="closeMobile()">Events</a>
-        <a href="gallery.html" class="active" onclick="closeMobile()">Gallery</a>
-        <a href="contact.html" onclick="closeMobile()">Contact</a>
-        <a href="donate.html" class="mobile-donate" onclick="closeMobile()">Donate</a>
-    </div>
-    <nav class="navbar" id="navbar">
-        <div class="navbar-inner">
-            <a href="index.html" class="logo-wrap"><img src="logo.png" alt="Rahma Logo" class="logo-img"><div class="logo-text">Rahma Islamic Centre<span>Winnipeg</span></div></a>
-                        <ul class="nav-links">
-                <li><a href="index.html" >Home</a><div class="nav-drop"><a href="index.html#about"><i class="fas fa-users"></i>Who We Are</a><a href="index.html#mission"><i class="fas fa-bullseye"></i>Our Mission</a><a href="index.html#values"><i class="fas fa-heart"></i>Core Values</a></div></li>
-                <li><a href="prayer-times.html" >Prayer Times</a><div class="nav-drop"><a href="prayer-times.html#prayer"><i class="fas fa-clock"></i>Today's Prayer Times</a><a href="prayer-times.html#schedule"><i class="fas fa-calendar-alt"></i>Monthly Schedule</a><a href="prayer-times.html#jumuah"><i class="fas fa-mosque"></i>Jumu'ah Info</a></div></li>
-                <li><a href="programs.html" >Programs &amp; Services</a><div class="nav-drop"><a href="programs.html#counseling"><i class="fas fa-hands-praying"></i>Spiritual Counseling</a><a href="programs.html#foodbank"><i class="fas fa-hand-holding-heart"></i>Food Bank</a><a href="programs.html#dialogue"><i class="fas fa-comments"></i>Da'in &amp; Dialogue</a><a href="programs.html#nikah"><i class="fas fa-ring"></i>Marriage (Nikah)</a><a href="programs.html#funeral"><i class="fas fa-dove"></i>Funeral Support</a><a href="programs.html#workshops"><i class="fas fa-chalkboard-teacher"></i>Religious Workshops</a><a href="programs.html#hajj"><i class="fas fa-kaaba"></i>Hajj &amp; 'Umrah</a></div></li>
-                <li><a href="education.html" >Education</a><div class="nav-drop"><a href="education.html#adult-quran"><i class="fas fa-quran"></i>Adult Quran Class</a><a href="education.html#sisters-quran"><i class="fas fa-female"></i>Sisters' Quran Class</a><a href="education.html#arabic"><i class="fas fa-language"></i>Adult Arabic Class</a><a href="education.html#kids-quran"><i class="fas fa-child"></i>Kids Weekend Quran</a><a href="education.html#afterschool"><i class="fas fa-graduation-cap"></i>After School Study Club</a><a href="education.html#fajr-halaqa"><i class="fas fa-moon"></i>Fajr Halaqa</a><a href="education.html#tajweed"><i class="fas fa-book"></i>Adult Tajweed Literacy</a><a href="education.html#beginner-quran"><i class="fas fa-book-open"></i>Beginner Quran Class</a><a href="education.html#hifdh"><i class="fas fa-star"></i>Boys Hifdh Program</a><a href="education.html#hifdh-class"><i class="fas fa-star-half-alt"></i>Hifdh Class</a></div></li>
-                <li><a href="events.html" >Events</a><div class="nav-drop"><a href="events.html"><i class="fas fa-calendar-star"></i>Upcoming Events</a><a href="events.html#ramadan"><i class="fas fa-moon"></i>Ramadan Programs</a><a href="events.html#eid"><i class="fas fa-gift"></i>Eid Celebrations</a><a href="eid-registration.html"><i class="fas fa-star-and-crescent"></i>Eid Prayer Registration</a><a href="newsletter.html"><i class="fas fa-envelope"></i>Newsletter</a></div></li>
-                <li><a href="gallery.html" class="active">Gallery</a></li>
-                <li><a href="contact.html">Contact</a><div class="nav-drop"><a href="contact.html#form"><i class="fas fa-paper-plane"></i>Send a Message</a><a href="contact.html#location"><i class="fas fa-map-marker-alt"></i>Location &amp; Hours</a></div></li>
-            </ul>
-            <a href="donate.html" class="nav-donate">Donate</a>
-            <div class="hamburger" id="hamburger" onclick="toggleMobile()"><span></span><span></span><span></span></div>
-        </div>
-    </nav>
-    <div class="page-header">
-        <div class="page-header-pattern"></div><div class="page-header-overlay"></div>
-        <div class="page-header-content">
-            <span class="page-header-eyebrow">Our Community</span>
-            <h1>Community <em>Gallery</em></h1>
-        </div>
-    </div>
-    <section class="gallery-page">
-        <div class="container">
-            <div style="text-align:center;margin-bottom:50px;">
-                <span class="section-label">Moments</span>
-                <h2 class="section-title">Our <em>Memories</em></h2>
-            </div>
-            <div class="gallery-grid-page" id="galleryGrid">
-                <div class="gallery-item-page" onclick="openLb(0)"><img src="mosque1.jpg" alt="Community"><div class="overlay"><i class="fas fa-expand-alt"></i></div></div>
-                <div class="gallery-item-page" onclick="openLb(1)"><img src="mosque2.jpg" alt="Prayer"><div class="overlay"><i class="fas fa-expand-alt"></i></div></div>
-                <div class="gallery-item-page" onclick="openLb(2)"><img src="mosque3.jpg" alt="Education"><div class="overlay"><i class="fas fa-expand-alt"></i></div></div>
-                <div class="gallery-item-page" onclick="openLb(3)"><img src="mosque4.jpg" alt="Event"><div class="overlay"><i class="fas fa-expand-alt"></i></div></div>
-                <div class="gallery-item-page" onclick="openLb(4)"><img src="mosque5.jpg" alt="Eid"><div class="overlay"><i class="fas fa-expand-alt"></i></div></div>
-                <div class="gallery-item-page" onclick="openLb(5)"><img src="mosque6.jpg" alt="Youth"><div class="overlay"><i class="fas fa-expand-alt"></i></div></div>
-                <div class="gallery-item-page" onclick="openLb(6)"><img src="mosque7.jpg" alt="Ramadan"><div class="overlay"><i class="fas fa-expand-alt"></i></div></div>
-                <div class="gallery-item-page" onclick="openLb(7)"><img src="mosque8.jpg" alt="Community"><div class="overlay"><i class="fas fa-expand-alt"></i></div></div>
-            </div>
-        </div>
-    </section>
+<a class="skip-link" href="#main">Skip to content</a>
 
-    <!-- LIGHTBOX -->
-    <div id="lightbox" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.93);z-index:9999;align-items:center;justify-content:center;">
-        <button onclick="closeLb()" style="position:absolute;top:20px;right:28px;background:none;border:none;color:#fff;font-size:2.5rem;cursor:pointer;">&times;</button>
-        <button onclick="moveLb(-1)" style="position:absolute;left:16px;background:none;border:none;color:rgba(255,255,255,0.7);font-size:3rem;cursor:pointer;padding:16px;">&#8249;</button>
-        <img id="lbImg" src="" alt="" style="max-width:90vw;max-height:85vh;object-fit:contain;border:2px solid rgba(201,168,76,0.4);">
-        <button onclick="moveLb(1)" style="position:absolute;right:16px;background:none;border:none;color:rgba(255,255,255,0.7);font-size:3rem;cursor:pointer;padding:16px;">&#8250;</button>
+<nav class="navbar" id="navbar" aria-label="Main">
+    <div class="navbar-inner">
+        <a href="index.html" class="logo-wrap">
+            <img src="logo.png" alt="" class="logo-img" width="58" height="58">
+            <span class="logo-text">Rahma Islamic Centre<span>Winnipeg</span></span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html" class="active">About</a>
+                <div class="nav-drop">
+                    <a href="about.html#intro">Who We Are</a>
+                    <a href="about.html#mission">Our Mission</a>
+                    <a href="about.html#values">Core Values</a>
+                    <a href="gallery.html">Gallery</a>
+                </div>
+            </li>
+            <li><a href="prayer-times.html">Prayer Times</a>
+                <div class="nav-drop">
+                    <a href="prayer-times.html#prayer">Today's Prayer Times</a>
+                    <a href="prayer-times.html#jumuah">Jumu'ah Info</a>
+                    <a href="prayer-times.html#schedule">Monthly Schedule</a>
+                </div>
+            </li>
+            <li><a href="programs.html">Programs &amp; Services</a>
+                <div class="nav-drop">
+                    <a href="programs.html#counseling">Spiritual Counseling</a>
+                    <a href="programs.html#foodbank">Food Bank</a>
+                    <a href="programs.html#dialogue">Da'in &amp; Dialogue</a>
+                    <a href="programs.html#nikah">Marriage (Nikah)</a>
+                    <a href="programs.html#funeral">Funeral Support</a>
+                    <a href="programs.html#workshops">Religious Workshops</a>
+                    <a href="programs.html#hajj">Hajj &amp; 'Umrah Guidance</a>
+                </div>
+            </li>
+            <li><a href="education.html">Education</a>
+                <div class="nav-drop">
+                    <a href="education.html#adult-quran">Adult Quran Class</a>
+                    <a href="education.html#sisters-quran">Sisters' Quran Class</a>
+                    <a href="education.html#arabic">Adult Arabic Class</a>
+                    <a href="education.html#kids-quran">Kids Weekend Quran Class</a>
+                    <a href="education.html#afterschool">After School Study Club</a>
+                    <a href="education.html#fajr-halaqa">Fajr Halaqa</a>
+                    <a href="education.html#tajweed">Adult Tajweed Literacy</a>
+                    <a href="education.html#beginner-quran">Beginner Quran Class</a>
+                    <a href="education.html#hifdh">Boys Hifdh Program</a>
+                    <a href="education.html#hifdh-class">Hifdh Class</a>
+                </div>
+            </li>
+            <li><a href="events.html">Events</a>
+                <div class="nav-drop">
+                    <a href="events.html#eid">Eid Celebrations</a>
+                    <a href="events.html#ramadan">Ramadan Programs</a>
+                    <a href="newsletter.html">Newsletter</a>
+                </div>
+            </li>
+            <li><a href="contact.html">Contact</a>
+                <div class="nav-drop">
+                    <a href="contact.html#form">Send a Message</a>
+                    <a href="contact.html#location">Find Us</a>
+                </div>
+            </li>
+        </ul>
+        <a href="donate.html" class="btn nav-donate">Donate</a>
+        <button type="button" class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><i class="fas fa-bars" aria-hidden="true"></i></button>
     </div>
-    <section class="newsletter-section"><div class="container"><div class="newsletter-inner">
-        <div class="newsletter-text"><h3>Stay Connected</h3><p>Get updates on events &amp; announcements</p></div>
-        <form class="newsletter-form" onsubmit="subscribeNewsletter(event)"><input type="email" class="newsletter-input" placeholder="Your email address" required><button type="submit" class="newsletter-btn">Subscribe</button></form>
-    </div></div></section>
-    <footer class="footer"><div class="container">
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a>
+    <a href="about.html" class="active">About</a>
+    <a href="prayer-times.html">Prayer Times</a>
+    <a href="programs.html">Programs &amp; Services</a>
+    <a href="education.html">Education</a>
+    <a href="events.html">Events</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="newsletter.html">Newsletter</a>
+    <a href="contact.html">Contact</a>
+    <a href="donate.html" class="btn">Donate</a>
+</div>
+
+<main id="main">
+<header class="page-header on-navy">
+    <h1>Community <em>Gallery</em></h1>
+    <p>Moments of prayer, learning, and gathering at the Centre.</p>
+</header>
+
+<section>
+    <div class="container gallery" id="gallery">
+        <button type="button"><img src="mosque1.jpg" alt="Young people sitting together in the prayer hall" loading="lazy"></button>
+        <button type="button"><img src="mosque2.jpg" alt="A full prayer hall during a community gathering" loading="lazy"></button>
+        <button type="button"><img src="mosque3.jpg" alt="Group photo of community members" loading="lazy"></button>
+        <button type="button"><img src="mosque4.jpg" alt="A lesson in the prayer hall" loading="lazy"></button>
+        <button type="button"><img src="mosque5.jpg" alt="Community members listening to a speaker" loading="lazy"></button>
+        <button type="button"><img src="mosque6.jpg" alt="Community members of all ages in the prayer hall" loading="lazy"></button>
+        <button type="button"><img src="mosque7.jpg" alt="A speaker addressing the congregation" loading="lazy"></button>
+        <button type="button"><img src="mosque8.jpg" alt="Community members praying" loading="lazy"></button>
+    </div>
+</section>
+
+<dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
+    <img src="logo.png" alt="">
+    <button type="button" class="lb-close" aria-label="Close"><i class="fas fa-times" aria-hidden="true"></i></button>
+    <button type="button" class="lb-prev" aria-label="Previous photo"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+    <button type="button" class="lb-next" aria-label="Next photo"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+</dialog>
+</main>
+
+<section class="newsletter-section">
+    <div class="container">
+        <div>
+            <h2>Stay Connected</h2>
+            <p>Get updates on events &amp; announcements by email.</p>
+        </div>
+        <a class="btn" href="https://8348234d.sibforms.com/serve/MUIFAIxqkHzqZqYDe5qM4YmkDTZ1Kc3i0izcBFLhef_AoNJfU4tJV-DDJBRXEsY-6t5pNR5emJyeN0ahP7gWgNVtixZlq0yMB6bRE8SNGnP-QXhborVWBrvyAXewqpX3kkO5rm02bkne_kBgJ93N0eXv3s_q3I7GzPhocUU45LjtZOdCAw0LD5R6RNgdNFk28PshEcDffaTY-4SA" target="_blank" rel="noopener">Subscribe</a>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="container">
         <div class="footer-grid">
-            <div class="footer-brand"><span class="logo-text-footer">Rahma Islamic Centre</span><p>A vibrant Islamic center serving Muslims in Winnipeg since 2016.</p><div class="footer-social"><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-youtube"></i></a><a href="#"><i class="fab fa-instagram"></i></a></div></div>
-            <div class="footer-col"><h4>Navigation</h4><ul>
-                <li><a href="index.html">Home</a></li><li><a href="prayer-times.html">Prayer Times</a></li>
-                <li><a href="programs.html">Programs &amp; Services</a></li><li><a href="education.html">Education</a></li>
-                <li><a href="events.html">Events</a></li><li><a href="contact.html">Contact</a></li>
-            </ul></div>
-            <div class="footer-col"><h4>Programs</h4><ul>
-                <li><a href="education.html">Quran Classes</a></li><li><a href="education.html">Arabic Classes</a></li>
-                <li><a href="education.html">Hifdh Program</a></li><li><a href="programs.html">All Programs</a></li>
-            </ul></div>
-            <div class="footer-col"><h4>Contact</h4>
-                <div class="contact-li"><i class="fas fa-map-marker-alt"></i><span>574 Watt St, Winnipeg, MB R2K 4K1</span></div>
-                <div class="contact-li"><i class="fas fa-phone"></i><span>+1 (431) 792-3791</span></div>
-                <div class="contact-li"><i class="fas fa-envelope"></i><span><a href="mailto:contact@rahmaonline.org">contact@rahmaonline.org</a></span></div>
+            <div>
+                <h2 class="footer-name">Rahma Islamic Centre</h2>
+                <p>A vibrant Islamic centre serving Muslims in Winnipeg since 2016.</p>
+            </div>
+            <div>
+                <h2>Navigation</h2>
+                <ul>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="prayer-times.html">Prayer Times</a></li>
+                    <li><a href="events.html">Events</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="newsletter.html">Newsletter</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h2>Programs</h2>
+                <ul>
+                    <li><a href="programs.html">All Programs</a></li>
+                    <li><a href="education.html#adult-quran">Quran Classes</a></li>
+                    <li><a href="education.html#arabic">Arabic Classes</a></li>
+                    <li><a href="education.html#hifdh">Hifdh Program</a></li>
+                    <li><a href="donate.html">Donate</a></li>
+                </ul>
+            </div>
+            <div>
+                <h2>Contact</h2>
+                <ul>
+                    <li>574 Watt St, Winnipeg, MB R2K 4K1</li>
+                    <li><a href="tel:+14317923791">+1 (431) 792-3791</a></li>
+                    <li><a href="mailto:contact@rahmaonline.org">contact@rahmaonline.org</a></li>
+                </ul>
             </div>
         </div>
-                                        <span>Powered by Devodez Solutions</span>
-            </div>
+        <div class="footer-bottom">
+            <span>Copyright &copy; 2026 Rahma Islamic Centre. All rights reserved.</span>
+            <span>Powered by Devodez Solutions</span>
         </div>
-    </footer>
-    <script src="shared.js"></script>
+    </div>
+</footer>
+
+<script src="shared.js?v=20261227"></script>
+<script>
+(function () {
+  var photos = Array.from(document.querySelectorAll('#gallery img'));
+  var box = document.getElementById('lightbox');
+  var big = box.querySelector('img');
+  var current = 0;
+  function show(i) {
+    current = (i + photos.length) % photos.length;
+    big.src = photos[current].src;
+    big.alt = photos[current].alt;
+  }
+  photos.forEach(function (img, i) {
+    img.parentNode.addEventListener('click', function () { show(i); box.showModal(); });
+  });
+  box.querySelector('.lb-close').addEventListener('click', function () { box.close(); });
+  box.querySelector('.lb-prev').addEventListener('click', function () { show(current - 1); });
+  box.querySelector('.lb-next').addEventListener('click', function () { show(current + 1); });
+  box.addEventListener('click', function (e) { if (e.target === box) box.close(); });
+  box.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') show(current - 1);
+    if (e.key === 'ArrowRight') show(current + 1);
+  });
+})();
+</script>
 </body>
 </html>
