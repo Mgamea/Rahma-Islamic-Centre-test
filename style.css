@@ -61,6 +61,7 @@ section { padding: 96px 24px; }
 .split > * { min-width: 0; }
 .photo { border-radius: var(--r-card); width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 
+.photo-square { aspect-ratio: 1; }
 .photo-full { aspect-ratio: auto; max-width: 360px; margin: 0 auto; }
 
 /* ===== TEXTES ===== */
