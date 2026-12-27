@@ -61,6 +61,9 @@ section { padding: 96px 24px; }
 .split > * { min-width: 0; }
 .photo { border-radius: var(--r-card); width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 
+figcaption { margin-top: 8px; font-size: var(--fs-s); color: var(--muted); }
+figcaption a { color: inherit; }
+
 /* ===== TEXTES ===== */
 h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.15; color: var(--navy); }
 h1 { font-size: var(--fs-h1); font-weight: 500; }
@@ -152,6 +155,16 @@ p + p { margin-top: 16px; }
 .card:target { border-color: var(--green); box-shadow: 0 0 0 2px var(--green); }
 
 /* ===== HORAIRES ===== */
+/* Fond islamique : étoiles à huit branches et silhouette de mosquée */
+#prayer {
+  padding-bottom: clamp(170px, 19vw, 330px);
+  background:
+    url('prayer-mosque.svg') center bottom / max(1100px, 100%) auto no-repeat,
+    linear-gradient(180deg, rgba(11,31,58,0.55) 0, rgba(11,31,58,0) 45%),
+    url('prayer-pattern.svg') center top / 140px auto,
+    var(--navy);
+}
+#prayer .info-bar, #prayer .jumuah { background: var(--navy); }
 .prayer-top { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 20px; margin-bottom: 36px; }
 .prayer-top h2 { margin: 0; }
 .prayer-now { text-align: right; }
