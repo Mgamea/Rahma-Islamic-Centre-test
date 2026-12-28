@@ -146,6 +146,8 @@ p + p { margin-top: 16px; }
 
 .page-header { position: relative; display: flex; flex-direction: column; justify-content: center; padding: 129px 24px 16px; background: var(--navy); text-align: center; }
 .page-header h1 { font-size: clamp(1.75rem, 3vw, 2.25rem); }
+.page-header + section { padding-top: 28px; }
+.page-header + section .split { align-items: start; }
 .page-header::before { content: ''; position: absolute; inset: 0; opacity: 0.14; background: url('pattern-gold.png') center / 400px auto repeat; }
 .page-header > * { position: relative; }
 .page-header p { margin-top: 6px; color: rgba(255,255,255,0.88); }
