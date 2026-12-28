@@ -144,13 +144,11 @@ p + p { margin-top: 16px; }
 .hero h1 { font-size: clamp(2.75rem, 6vw, 5rem); line-height: 1.04; max-width: 15ch; text-wrap: balance; }
 .hero p { margin-top: 18px; font-size: var(--fs-h4); line-height: 1.4; color: var(--white); }
 
-.page-header { position: relative; padding: 192px 24px 68px; background: var(--navy); text-align: center; }
-.page-header-slim { padding: 129px 24px 16px; }
-.page-header-slim h1 { font-size: clamp(1.75rem, 3vw, 2.25rem); }
-.page-header.page-header-slim p { max-width: none; margin-top: 6px; font-size: var(--fs-m); }
+.page-header { position: relative; display: flex; flex-direction: column; justify-content: center; padding: 129px 24px 16px; background: var(--navy); text-align: center; }
+.page-header h1 { font-size: clamp(1.75rem, 3vw, 2.25rem); }
 .page-header::before { content: ''; position: absolute; inset: 0; opacity: 0.14; background: url('pattern-gold.png') center / 400px auto repeat; }
 .page-header > * { position: relative; }
-.page-header p { max-width: 620px; margin: 16px auto 0; font-size: var(--fs-l); color: rgba(255,255,255,0.88); }
+.page-header p { margin-top: 6px; color: rgba(255,255,255,0.88); }
 
 /* ===== CARTES (toutes les pages) ===== */
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 24px; margin-top: 44px; }
@@ -312,8 +310,7 @@ section:has(.mawaqit) { padding-bottom: 48px; }
   .newsletter-section { padding: 16px 20px; }
   .photo-full { max-width: 260px; }
   .hero { padding: 150px 20px 56px; }
-  .page-header { padding: 164px 20px 52px; }
-  .page-header-slim { padding: 117px 20px 14px; }
+  .page-header { min-height: 224px; padding: 117px 20px 14px; }
   .topline a:not(.topline-jumuah) { display: none; }
   .topline-jumuah { margin: 0 auto; }
   .panel, .box { padding: 30px 22px; }
