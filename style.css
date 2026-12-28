@@ -198,6 +198,7 @@ p + p { margin-top: 16px; }
 section:has(.mawaqit) { padding-bottom: 48px; }
 .mawaqit-key { margin-top: 14px; text-align: center; }
 .mawaqit-key strong { color: var(--gold-light); }
+.on-white .prayer-clock, .on-white .mawaqit-key strong, .on-white .fnote a { color: var(--green); }
 .info-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; margin-top: 24px; padding: 20px 26px; border: 1px solid var(--line-dark); border-radius: var(--r-card); }
 .info-bar a, .fnote a { color: var(--gold-light); }
 .info-bar strong { color: var(--white); }
@@ -332,7 +333,7 @@ section:has(.mawaqit) { padding-bottom: 48px; }
   * { transition: none !important; }
 }
 @media print {
-  .navbar, .mobile-menu, .page-header, .on-navy, .newsletter-section, .footer, .sched-tools { display: none !important; }
+  .navbar, .mobile-menu, .page-header, .on-navy, #prayer, .newsletter-section, .footer, .sched-tools { display: none !important; }
   body { background: none; }
   section { padding: 0; }
   .table-wrap { border: 0; overflow: visible; }
